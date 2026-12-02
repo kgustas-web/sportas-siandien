@@ -263,3 +263,18 @@ Append-only. Newest last. Format: date · decision · alternatives · reason · 
 - **Alternatives:** counts on every pill (first build); no counts.
 - **Reason:** "Gymnastics 1" says there is one thing and not to miss it. "EuroLeague 373" is the size of a feed, not a judgement about any evening.
 - **Decided by:** Gustas, on Claude's challenge.
+
+## 2026-12-02 · LKL comes from the league's own feed, not by hand
+- **Decision:** Žalgiris LKL games are read from `lkl.lt/kalendorius/zalgiris`, the official team calendar behind "Atsisiųsti kalendorių" on the schedule page. The two hand-entered LKL games are removed.
+- **Reason:** hand entry stopped after 18 October and every game since was missing — noticed only when a friend mentioned one. The feed carries all 36 regular-season games with tip-offs as the league sets them, and refreshes with every build. It also disagreed with the hand-entered 18 October time (18:50, not 19:00), which is the argument for trusting the feed over copying.
+- **Not covered:** King Mindaugas Cup and playoffs, which are not in this calendar yet.
+- **Decided by:** Claude, from Gustas's report.
+
+## 2026-12-02 · Ice hockey joins, under Lithuania
+- **Decision:** the Lithuania men's team at the 2027 IIHF World Championship Division I Group A (Tallinn, 1–7 May) is hand-entered as one championship row, marked Lithuanian on evidence (Lithuania is named in the group).
+- **Reason:** no feed exists, so by the top-level rule hockey lives under the Lithuania lens. Game times are not published; the row says so, and says the group may change after Belarus's reinstatement.
+- **Decided by:** Gustas.
+
+## 2026-12-02 · Closed: Lithuania women v Finland
+- **Finding:** Lithuania co-hosts EuroBasket Women 2027, so it plays no qualifiers. The November games were never a qualifying fixture, and they are past. Thread closed rather than chased.
+- **Decided by:** Claude.

@@ -19,17 +19,6 @@ func d(_ y: Int, _ mo: Int, _ dd: Int, _ h: Int, _ mi: Int) -> Date {
 
 let manualEvents: [Event] = [
 
-    // ── LKL ───────────────────────────────────────────────────────────
-    //  From the league's own schedule at lkl.lt/tvarkarastis. sportas.lt
-    //  disagreed on the 18 October time (18:50); the league page says 19:00.
-    //  zalgiris.lt blocks automated requests, so this is not a full season.
-
-    Event(title: "Nevėžis vs Žalgiris", competition: "LKL", sport: "Basketball",
-          start: d(2026, 10, 11, 17, 0), minutes: 110, channel: "Telia Play"),
-
-    Event(title: "Žalgiris vs Tauragė", competition: "LKL", sport: "Basketball",
-          start: d(2026, 10, 18, 19, 0), minutes: 110, channel: "Telia Play"),
-
     // ── Lithuania, football ───────────────────────────────────────────
     //  Nations League Division D, confirmed by the Lithuanian Football
     //  Federation. No broadcaster published, so none is claimed.
@@ -65,6 +54,15 @@ let manualEvents: [Event] = [
           competition: "World Championships", sport: "Weightlifting",
           start: d(2026, 10, 27, 10, 0), minutes: 480,
           note: "Ningbo, 27 October – 8 November. Also an Olympic qualifier."),
+
+    // ── Ice hockey ────────────────────────────────────────────────────
+    //  Lithuania is named in the IIHF's 2027 Division I Group A. Game
+    //  schedule not published; the group may change after Belarus's return.
+    Event(title: "Ice Hockey World Championship, Division I",
+          competition: "World Championship", sport: "Ice Hockey",
+          lithuanian: true,
+          start: d(2027, 5, 1, 10, 0), minutes: 480,
+          note: "Tallinn, 1–7 May, with Estonia, France, Italy, Great Britain and Poland. Game times not published, and the group may change after Belarus's reinstatement."),
 
     // ── Biathlon ──────────────────────────────────────────────────────
     //  No feed exists, and a feed would be the wrong shape: a season is

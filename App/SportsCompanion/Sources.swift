@@ -108,6 +108,12 @@ let sources: [Source] = [
            layout: .versus, competition: "EuroLeague", sport: "Basketball",
            channel: "Go3", stripPrefix: "🏀 "),
 
+    // The league's own Žalgiris calendar, every LKL game with its tip-off.
+    // Replaces the hand-entered games, which stopped after 18 October.
+    Source(url: "https://lkl.lt/kalendorius/zalgiris",
+           layout: .versus, competition: "LKL", sport: "Basketball",
+           channel: "Telia Play"),
+
     // ── Formula One ───────────────────────────────────────────────────
     Source(url: "https://bmorganqwe98.github.io/racing-2026-calendar/f1.ics",
            layout: .session, competition: "Formula 1", sport: "Formula One",

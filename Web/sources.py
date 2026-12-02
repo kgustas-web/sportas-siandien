@@ -21,6 +21,15 @@ SOURCES = [
         "layout": "versus", "competition": "EuroLeague", "sport": "Basketball",
         "channel": "Go3", "strip_prefix": "\U0001F3C0 ",
     },
+    # The league's own Žalgiris calendar: every LKL game with its tip-off,
+    # times as the league sets them. Found behind "Atsisiųsti kalendorių"
+    # on lkl.lt/tvarkarastis. Replaces the hand-entered games, which had
+    # stopped after 18 October and missed everything since.
+    {
+        "url": "https://lkl.lt/kalendorius/zalgiris",
+        "layout": "versus", "competition": "LKL", "sport": "Basketball",
+        "channel": "Telia Play",
+    },
     {
         "url": "https://bmorganqwe98.github.io/racing-2026-calendar/f1.ics",
         "layout": "session", "competition": "Formula 1", "sport": "Formula One",
@@ -127,17 +136,6 @@ CHANNELS = {
 # For anything no feed covers. Only dates that could be verified.
 # (year, month, day, hour, minute)
 MANUAL = [
-    # ── LKL ───────────────────────────────────────────────────────────
-    # Dates, tip-off times and venues from the league's own schedule at
-    # lkl.lt/tvarkarastis. sportas.lt disagreed on the 18 October time
-    # (18:50); the league's page says 19:00 and wins.
-    # zalgiris.lt blocks automated requests, so only the fixtures visible
-    # on the league page are here — this is not the full season.
-    {"title": "Nevėžis vs Žalgiris", "competition": "LKL", "sport": "Basketball",
-     "start": (2026, 10, 11, 17, 0), "minutes": 110, "channel": "Telia Play"},
-    {"title": "Žalgiris vs Tauragė", "competition": "LKL", "sport": "Basketball",
-     "start": (2026, 10, 18, 19, 0), "minutes": 110, "channel": "Telia Play"},
-
     # ── Lithuania, football ───────────────────────────────────────────
     # UEFA Nations League, Division D. Schedule confirmed by the Lithuanian
     # Football Federation. No broadcaster published, so none is claimed.
@@ -182,6 +180,19 @@ MANUAL = [
      "note": "Ningbo, 27 October – 8 November. An Olympic qualifier. "
              "Lithuania sent six lifters to the 2025 worlds; the 2026 entry "
              "list is not published yet."},
+
+    # ── Ice hockey ────────────────────────────────────────────────────
+    # No feed exists. Lithuania is named in the IIHF's 2027 Division I
+    # Group A, so this one is Lithuanian on evidence. Entered as the
+    # tournament's opening day, the same shape as the other championships:
+    # the IIHF has not published the game schedule. The group may still be
+    # redrawn after Belarus's reinstatement, which the row says.
+    {"title": "Ice Hockey World Championship, Division I",
+     "competition": "World Championship", "sport": "Ice Hockey",
+     "start": (2027, 5, 1, 10, 0), "minutes": 480, "lithuanian": True,
+     "note": "Tallinn, 1–7 May, with Estonia, France, Italy, Great Britain "
+             "and Poland. Game times not published, and the group may "
+             "change after Belarus's reinstatement."},
 
     # ── Biathlon ──────────────────────────────────────────────────────
     # No feed exists: the IBU publishes no iCalendar and the third-party
