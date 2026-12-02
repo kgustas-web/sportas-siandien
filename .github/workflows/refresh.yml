@@ -45,3 +45,23 @@ jobs:
     steps:
       - id: deploy
         uses: actions/deploy-pages@v4
+
+  # GitHub switches off a scheduled workflow after 60 days with no activity
+  # in a public repository, and the site would quietly stop refreshing. A
+  # season with nothing to change in the code is normal, so the schedule
+  # makes its own activity: an empty commit once the repo has been quiet for
+  # 45 days. A commit pushed with GITHUB_TOKEN does not start another run.
+  keepalive:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Keep the schedule alive
+        run: |
+          last=$(git log -1 --format=%ct)
+          if [ $(( $(date +%s) - last )) -gt $(( 45 * 86400 )) ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit --allow-empty -m "Keep the scheduled refresh alive"
+            git push
+          fi
